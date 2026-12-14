@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Eye, EyeOff, Lock, Mail, Phone } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import logo from '../assets/logo.png';
 import { IMAGES } from '../data/allenAustinData';
 
 export default function SplashLoginScreen({ onLogin, onGuest }) {
   const [showSplash, setShowSplash] = useState(true);
   const [mode, setMode] = useState('signin'); // 'signin' | 'signup'
-  const [method, setMethod] = useState('email'); // 'email' | 'phone'
   const [email, setEmail] = useState('test@gmail.com');
-  const [phone, setPhone] = useState('(713) 555-0148');
   const [password, setPassword] = useState('••••••••');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -19,8 +17,7 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const identifier = method === 'email' ? (email.trim() || 'test@gmail.com') : (phone.trim() || '(713) 555-0148');
-    onLogin(identifier);
+    onLogin(email.trim() || 'test@gmail.com');
   };
 
   if (showSplash) {
@@ -180,46 +177,7 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
             </div>
           </div>
 
-          {/* Email / Phone Segmented Control */}
-          <div
-            style={{
-              display: 'flex',
-              backgroundColor: '#F4F4F6',
-              borderRadius: 14,
-              padding: 4,
-              marginBottom: 16,
-            }}
-          >
-            {[
-              { id: 'email', label: 'Email Address' },
-              { id: 'phone', label: 'Phone Number' },
-            ].map((tab) => {
-              const active = method === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setMethod(tab.id)}
-                  style={{
-                    flex: 1,
-                    padding: '9px 10px',
-                    borderRadius: 10,
-                    border: 'none',
-                    backgroundColor: active ? '#FFFFFF' : 'transparent',
-                    color: active ? '#1C2237' : '#5C6378',
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    boxShadow: active ? '0 2px 6px rgba(28,34,55,0.06)' : 'none',
-                  }}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Form */}
+          {/* Form (Email only) */}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div
               style={{
@@ -232,12 +190,12 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
                 backgroundColor: '#FFFFFF',
               }}
             >
-              {method === 'email' ? <Mail size={17} color="#FBB13C" /> : <Phone size={17} color="#FBB13C" />}
+              <Mail size={17} color="#FBB13C" />
               <input
-                type={method === 'email' ? 'email' : 'tel'}
-                value={method === 'email' ? email : phone}
-                onChange={(e) => (method === 'email' ? setEmail(e.target.value) : setPhone(e.target.value))}
-                placeholder={method === 'email' ? 'test@gmail.com' : '(713) 555-0148'}
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="test@gmail.com"
                 style={{
                   flex: 1,
                   border: 'none',
@@ -299,24 +257,24 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
             >
               Continue
             </button>
+
+            <button
+              type="button"
+              onClick={onGuest}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: '#1C2237',
+                fontSize: 13.5,
+                fontWeight: 600,
+                cursor: 'pointer',
+                padding: '6px 0',
+              }}
+            >
+              Browse as Guest →
+            </button>
           </form>
         </div>
-
-        <button
-          type="button"
-          onClick={onGuest}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: '#1C2237',
-            fontSize: 13.5,
-            fontWeight: 600,
-            cursor: 'pointer',
-            padding: '8px 0',
-          }}
-        >
-          Browse as Guest →
-        </button>
       </div>
     </div>
   );
