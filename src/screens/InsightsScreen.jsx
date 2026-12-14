@@ -57,7 +57,10 @@ export default function InsightsScreen({ onSelectInsight, savedIds, initialQuery
         </div>
 
         {/* Category Filters */}
-        <div style={{ display: 'flex', gap: 8, overflowX: 'auto', marginBottom: 16, paddingBottom: 2 }}>
+        <div
+          className="no-scrollbar"
+          style={{ display: 'flex', gap: 8, overflowX: 'auto', marginBottom: 16, paddingBottom: 2 }}
+        >
           {CATEGORIES.map((cat) => {
             const active = category === cat;
             return (
