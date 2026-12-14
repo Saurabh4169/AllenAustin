@@ -15,6 +15,8 @@ import BookConsultationScreen from './screens/BookConsultationScreen';
 import MyBookingsScreen from './screens/MyBookingsScreen';
 import BookingDetailScreen from './screens/BookingDetailScreen';
 import HelpSupportScreen from './screens/HelpSupportScreen';
+import IndustriesScreen from './screens/IndustriesScreen';
+import SettingsScreen from './screens/SettingsScreen';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -123,6 +125,15 @@ export default function App() {
               onBack={() => setSubView(null)}
             />
           );
+        case 'industries':
+          return (
+            <IndustriesScreen
+              onBack={() => setSubView(null)}
+              onContact={(topic) => openContact(topic)}
+            />
+          );
+        case 'settings':
+          return <SettingsScreen onBack={() => setSubView(null)} />;
         case 'approach':
           return (
             <ApproachScreen
@@ -208,10 +219,13 @@ export default function App() {
             userEmail={userEmail}
             savedCount={savedInsightIds.length}
             onOpenBookings={() => handleNavigate('bookings')}
+            onOpenApproach={() => setSubView({ type: 'approach' })}
+            onOpenIndustries={() => setSubView({ type: 'industries' })}
             onOpenHelp={(tab) => setSubView({ type: 'help', data: tab })}
             onOpenTeam={() => setSubView({ type: 'team' })}
             onOpenContact={() => openContact()}
             onOpenInsights={() => handleNavigate('insights')}
+            onOpenSettings={() => setSubView({ type: 'settings' })}
             onSignOut={handleSignOut}
             onSignIn={() => setIsAuthenticated(false)}
           />

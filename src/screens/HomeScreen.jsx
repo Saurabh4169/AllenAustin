@@ -66,12 +66,10 @@ export default function HomeScreen({
         </div>
       </div>
 
-      {/* 1. Fixed/Sticky City video hero */}
+      {/* 1. City video hero */}
       <div
         style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 1,
+          position: 'relative',
           height: 290,
           overflow: 'hidden',
           backgroundColor: '#1C2237',
