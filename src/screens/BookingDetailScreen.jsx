@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Calendar, Clock } from 'lucide-react';
 import { BOOKING_CONFIG } from '../config/bookingConfig';
+import { SERVICES } from '../data/allenAustinData';
 import { cancelBooking, rescheduleBooking } from '../services/bookingService';
+import LazyImage from '../components/LazyImage';
 import ScreenHeader from '../components/ScreenHeader';
 
 export default function BookingDetailScreen({ booking, onBack, onUpdated }) {
@@ -12,6 +14,7 @@ export default function BookingDetailScreen({ booking, onBack, onUpdated }) {
   if (!booking) return null;
 
   const isCancelled = booking.status === 'Cancelled' || booking.status === 'Completed';
+  const serviceObj = SERVICES.find((s) => s.title === booking.service) || SERVICES[0];
 
   const handleReschedule = () => {
     if (!newDate || !newTime) return;
@@ -31,7 +34,10 @@ export default function BookingDetailScreen({ booking, onBack, onUpdated }) {
       <ScreenHeader title="Booking Details" onBack={onBack} />
 
       <div style={{ padding: '14px 20px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div className="card" style={{ padding: 18 }}>
+        <div className="card" style={{ padding: 14 }}>
+          <div style={{ height: 140, borderRadius: 8, overflow: 'hidden', marginBottom: 12 }}>
+            <LazyImage src={serviceObj.image} alt={booking.service} style={{ width: '100%', height: '100%' }} />
+          </div>
           <span
             style={{
               display: 'inline-block',

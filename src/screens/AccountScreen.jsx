@@ -1,4 +1,7 @@
 import {
+  Calendar,
+  FileQuestion,
+  Headphones,
   Users,
   BookOpen,
   Bookmark,
@@ -14,6 +17,8 @@ import ScreenHeader from '../components/ScreenHeader';
 export default function AccountScreen({
   userEmail,
   savedCount,
+  onOpenBookings,
+  onOpenHelp,
   onOpenTeam,
   onOpenContact,
   onOpenInsights,
@@ -23,6 +28,8 @@ export default function AccountScreen({
   const isGuest = !userEmail;
 
   const menuItems = [
+    { label: 'My Bookings', Icon: Calendar, action: onOpenBookings },
+    { label: 'Raise / Track Query', Icon: FileQuestion, action: () => onOpenHelp('query') },
     { label: 'Our Team', Icon: Users, action: onOpenTeam },
     { label: 'Insights', Icon: BookOpen, action: onOpenInsights },
     { label: 'Saved Insights', badge: savedCount > 0 ? String(savedCount) : null, Icon: Bookmark, action: onOpenInsights },

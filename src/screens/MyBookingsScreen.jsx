@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { getBookings } from '../services/bookingService';
+import { SERVICES } from '../data/allenAustinData';
+import LazyImage from '../components/LazyImage';
 import ScreenHeader from '../components/ScreenHeader';
 
 const TABS = ['Upcoming', 'Past'];
@@ -88,21 +90,26 @@ export default function MyBookingsScreen({ onSelectBooking, onBookConsultation }
         ) : (
           filtered.map((booking) => {
             const badge = STATUS_COLORS[booking.status] || STATUS_COLORS.Requested;
+            const serviceObj = SERVICES.find((s) => s.title === booking.service) || SERVICES[0];
             return (
               <div
                 key={booking.id}
                 onClick={() => onSelectBooking(booking)}
                 className="card"
                 style={{
-                  padding: 16,
+                  padding: 12,
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between',
                   gap: 12,
                 }}
               >
-                <div style={{ minWidth: 0 }}>
+                <LazyImage
+                  src={serviceObj.image}
+                  alt={booking.service}
+                  style={{ width: 64, height: 64, borderRadius: 8, flexShrink: 0 }}
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <span
                     style={{
                       display: 'inline-block',
@@ -112,15 +119,15 @@ export default function MyBookingsScreen({ onSelectBooking, onBookConsultation }
                       color: badge.text,
                       padding: '3px 9px',
                       borderRadius: 9999,
-                      marginBottom: 8,
+                      marginBottom: 6,
                     }}
                   >
                     {booking.status}
                   </span>
-                  <h3 style={{ fontSize: 15.5, fontWeight: 700, color: '#1C2237', marginBottom: 4 }}>
+                  <h3 style={{ fontSize: 15, fontWeight: 700, color: '#1C2237', marginBottom: 2 }}>
                     {booking.service}
                   </h3>
-                  <p style={{ fontSize: 13, color: '#5C6378' }}>
+                  <p style={{ fontSize: 12.5, color: '#5C6378' }}>
                     {booking.date} · {booking.time}
                   </p>
                 </div>

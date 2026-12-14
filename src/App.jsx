@@ -14,6 +14,7 @@ import ContactScreen from './screens/ContactScreen';
 import BookConsultationScreen from './screens/BookConsultationScreen';
 import MyBookingsScreen from './screens/MyBookingsScreen';
 import BookingDetailScreen from './screens/BookingDetailScreen';
+import HelpSupportScreen from './screens/HelpSupportScreen';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -115,6 +116,13 @@ export default function App() {
               onSelectPartner={(partner) => setSubView({ type: 'partner', data: partner })}
             />
           );
+        case 'help':
+          return (
+            <HelpSupportScreen
+              initialTab={subView.data || 'chat'}
+              onBack={() => setSubView(null)}
+            />
+          );
         case 'approach':
           return (
             <ApproachScreen
@@ -199,6 +207,8 @@ export default function App() {
           <AccountScreen
             userEmail={userEmail}
             savedCount={savedInsightIds.length}
+            onOpenBookings={() => handleNavigate('bookings')}
+            onOpenHelp={(tab) => setSubView({ type: 'help', data: tab })}
             onOpenTeam={() => setSubView({ type: 'team' })}
             onOpenContact={() => openContact()}
             onOpenInsights={() => handleNavigate('insights')}
