@@ -6,7 +6,8 @@ export default function ServiceDetailScreen({ service, onBack, onBookConsultatio
   if (!service) return null;
 
   return (
-    <div className="screen-scroll fade-in">
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+      <div className="screen-scroll fade-in" style={{ paddingBottom: 160 }}>
       {/* Tall Hero Image */}
       <div style={{ position: 'relative', height: 270, overflow: 'hidden' }}>
         <LazyImage
@@ -105,39 +106,46 @@ export default function ServiceDetailScreen({ service, onBack, onBookConsultatio
         </div>
         </div>
 
-        {/* Inline Action Bar (anchored at bottom of content sheet) */}
-        <div
+        </div>
+      </div>
+
+      {/* Fixed Action Bar just above the lower toggle bar */}
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 84,
+          left: 16,
+          right: 16,
+          zIndex: 40,
+          backgroundColor: '#1C2237',
+          borderRadius: 9999,
+          padding: '8px 8px 8px 18px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          boxShadow: '0 8px 20px rgba(28, 34, 55, 0.2)',
+        }}
+      >
+        <div>
+          <span style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF' }}>{BOOKING_CONFIG.SAMPLE_FEE}</span>
+          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.72)' }}> · Sample fee</span>
+        </div>
+        <button
+          onClick={() => onBookConsultation(service.title)}
           style={{
-            backgroundColor: '#1C2237',
+            backgroundColor: '#FBB13C',
+            color: '#1C2237',
+            border: 'none',
             borderRadius: 9999,
-            padding: '8px 8px 8px 18px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            boxShadow: '0 8px 20px rgba(28, 34, 55, 0.16)',
+            padding: '11px 18px',
+            fontSize: 12.5,
+            fontWeight: 700,
+            letterSpacing: '0.03em',
+            cursor: 'pointer',
           }}
         >
-          <div>
-            <span style={{ fontSize: 18, fontWeight: 700, color: '#FFFFFF' }}>{BOOKING_CONFIG.SAMPLE_FEE}</span>
-            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.72)' }}> · Sample fee</span>
-          </div>
-          <button
-            onClick={() => onBookConsultation(service.title)}
-            style={{
-              backgroundColor: '#FBB13C',
-              color: '#1C2237',
-              border: 'none',
-              borderRadius: 9999,
-              padding: '11px 18px',
-              fontSize: 12.5,
-              fontWeight: 700,
-              letterSpacing: '0.03em',
-              cursor: 'pointer',
-            }}
-          >
-            BOOK CONSULTATION
-          </button>
-        </div>
+          BOOK CONSULTATION
+        </button>
       </div>
     </div>
   );
