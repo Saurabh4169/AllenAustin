@@ -85,6 +85,44 @@ export default function InsightsScreen({ onSelectInsight, savedIds, initialQuery
           })}
         </div>
 
+        {/* Featured Article */}
+        {category === 'All' && !query.trim() && INSIGHTS[0] && (
+          <div
+            onClick={() => onSelectInsight(INSIGHTS[0])}
+            style={{
+              backgroundColor: '#1C2237',
+              color: '#FFFFFF',
+              borderRadius: 14,
+              padding: 16,
+              marginBottom: 16,
+              cursor: 'pointer',
+            }}
+          >
+            <span
+              style={{
+                display: 'inline-block',
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                backgroundColor: '#FBB13C',
+                color: '#1C2237',
+                padding: '3px 9px',
+                borderRadius: 9999,
+                marginBottom: 8,
+              }}
+            >
+              Featured
+            </span>
+            <h2 className="font-serif" style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.25, marginBottom: 6 }}>
+              {INSIGHTS[0].title}
+            </h2>
+            <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.78)', lineHeight: 1.45 }}>
+              {INSIGHTS[0].summary}
+            </p>
+          </div>
+        )}
+
         {/* Articles */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {filtered.map((item) => {

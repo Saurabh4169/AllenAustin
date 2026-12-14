@@ -9,6 +9,11 @@ import {
   Bookmark,
   MessageSquare,
   Settings,
+  Coffee,
+  Star,
+  ShieldCheck,
+  Mail,
+  CheckCircle2,
   LogOut,
   LogIn,
   ChevronRight,
@@ -25,15 +30,20 @@ export default function AccountScreen({
   onOpenBookings,
   onOpenApproach,
   onOpenIndustries,
+  onOpenBreakfast,
   onOpenHelp,
   onOpenTeam,
   onOpenContact,
   onOpenInsights,
+  onOpenReviews,
+  onOpenPrivacy,
   onOpenSettings,
   onSignOut,
   onSignIn,
 }) {
   const isGuest = !userEmail;
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterJoined, setNewsletterJoined] = useState(false);
   const [displayName, setDisplayName] = useState(isGuest ? 'Guest User' : 'Executive Member');
   const [displayEmail, setDisplayEmail] = useState(userEmail || 'test@gmail.com');
   const [displayPhone, setDisplayPhone] = useState('+1 (713) 555-0148');
@@ -64,12 +74,15 @@ export default function AccountScreen({
 
   const menuItems = [
     { label: 'My Bookings', Icon: Calendar, action: onOpenBookings },
+    { label: 'Leadership Breakfast', Icon: Coffee, action: onOpenBreakfast },
     { label: 'Our Approach', Icon: Compass, action: onOpenApproach },
     { label: 'Industries', Icon: Building2, action: onOpenIndustries },
     { label: 'Raise / Track Query', Icon: FileQuestion, action: () => onOpenHelp('query') },
     { label: 'Our Team', Icon: Users, action: onOpenTeam },
     { label: 'Insights', Icon: BookOpen, action: onOpenInsights },
     { label: 'Saved Insights', badge: savedCount > 0 ? String(savedCount) : null, Icon: Bookmark, action: onOpenInsights },
+    { label: 'Client Reviews', Icon: Star, action: onOpenReviews },
+    { label: 'Privacy Policy', Icon: ShieldCheck, action: onOpenPrivacy },
     { label: 'Contact Us', Icon: MessageSquare, action: onOpenContact },
     { label: 'Settings', Icon: Settings, action: onOpenSettings },
   ];
@@ -284,6 +297,59 @@ export default function AccountScreen({
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Newsletter Signup */}
+        <div className="card" style={{ padding: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+            <Mail size={15} color="#FBB13C" />
+            <p style={{ fontSize: 13.5, fontWeight: 700, color: '#1C2237' }}>TPL Insights Newsletter</p>
+          </div>
+          {newsletterJoined ? (
+            <p style={{ fontSize: 12.5, color: '#15803D', display: 'flex', alignItems: 'center', gap: 5 }}>
+              <CheckCircle2 size={14} /> Subscribed to weekly insights
+            </p>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newsletterEmail.trim()) return;
+                setNewsletterJoined(true);
+              }}
+              style={{ display: 'flex', gap: 8 }}
+            >
+              <input
+                type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                placeholder="Work email"
+                style={{
+                  flex: 1,
+                  padding: '9px 12px',
+                  borderRadius: 9999,
+                  border: '1px solid var(--border-subtle)',
+                  fontSize: 13,
+                  outline: 'none',
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  backgroundColor: '#1C2237',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  borderRadius: 9999,
+                  padding: '9px 14px',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Join
+              </button>
+            </form>
+          )}
         </div>
 
         {!isGuest && (

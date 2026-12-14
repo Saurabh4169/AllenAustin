@@ -1,4 +1,4 @@
-import { CheckCircle2, MapPin, MessageSquare } from 'lucide-react';
+import { CheckCircle2, ExternalLink, MapPin, MessageSquare } from 'lucide-react';
 import LazyImage from '../components/LazyImage';
 import ScreenHeader from '../components/ScreenHeader';
 
@@ -42,10 +42,35 @@ export default function PartnerProfileScreen({ partner, onBack, onContact }) {
           </div>
         </div>
 
-        <button onClick={() => onContact(partner.name)} className="btn-primary" style={{ width: '100%' }}>
-          <MessageSquare size={17} />
-          <span>Connect with {partner.name}</span>
-        </button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <button onClick={() => onContact(partner.name)} className="btn-primary" style={{ width: '100%' }}>
+            <MessageSquare size={17} />
+            <span>Connect with {partner.name}</span>
+          </button>
+          <a
+            href="https://www.linkedin.com/company/allen-austin"
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              width: '100%',
+              padding: '13px 20px',
+              borderRadius: 9999,
+              border: '1px solid var(--border-subtle)',
+              backgroundColor: '#FFFFFF',
+              color: '#1C2237',
+              fontSize: 14,
+              fontWeight: 600,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
+              textDecoration: 'none',
+            }}
+          >
+            <ExternalLink size={16} />
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
       </div>
     </div>
   );

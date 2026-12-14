@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import ScreenHeader from '../components/ScreenHeader';
 
 export default function ContactScreen({ initialTopic = '', userEmail = '', onBack, onSubmitted }) {
@@ -70,6 +70,66 @@ export default function ContactScreen({ initialTopic = '', userEmail = '', onBac
       <ScreenHeader title="Confidential Contact" onBack={onBack} />
 
       <form onSubmit={handleSubmit} style={{ padding: '4px 20px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {/* Direct Call, Email & Map Links */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+          <a
+            href="tel:+17134893500"
+            className="card"
+            style={{
+              padding: '10px 8px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 5,
+              textDecoration: 'none',
+              color: '#1C2237',
+              fontSize: 12,
+              fontWeight: 600,
+            }}
+          >
+            <Phone size={13} color="#FBB13C" />
+            <span>Call</span>
+          </a>
+          <a
+            href="mailto:info@allenaustin.com"
+            className="card"
+            style={{
+              padding: '10px 8px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 5,
+              textDecoration: 'none',
+              color: '#1C2237',
+              fontSize: 12,
+              fontWeight: 600,
+            }}
+          >
+            <Mail size={13} color="#FBB13C" />
+            <span>Email</span>
+          </a>
+          <a
+            href="https://maps.google.com/?q=Houston,TX"
+            target="_blank"
+            rel="noreferrer"
+            className="card"
+            style={{
+              padding: '10px 8px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 5,
+              textDecoration: 'none',
+              color: '#1C2237',
+              fontSize: 12,
+              fontWeight: 600,
+            }}
+          >
+            <MapPin size={13} color="#FBB13C" />
+            <span>Houston</span>
+          </a>
+        </div>
+
         <p style={{ fontSize: 13.5, color: '#5C6378', lineHeight: 1.5 }}>
           Connect directly with Allen Austin’s Houston advisory team.
         </p>

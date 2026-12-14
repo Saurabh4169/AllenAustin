@@ -1,9 +1,26 @@
-import { Bookmark } from 'lucide-react';
+import { useState } from 'react';
+import { Bookmark, Check, Share2 } from 'lucide-react';
 import LazyImage from '../components/LazyImage';
 import ScreenHeader from '../components/ScreenHeader';
 
 export default function InsightDetailScreen({ insight, isSaved, onToggleSave, onBack, onContact }) {
+  const [copied, setCopied] = useState(false);
+
   if (!insight) return null;
+
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: insight.title, text: insight.summary, url: window.location.href });
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(`${insight.title} — Allen Austin`);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      // Ignore user-cancelled share
+    }
+  };
 
   return (
     <div className="screen-scroll fade-in">
@@ -11,24 +28,44 @@ export default function InsightDetailScreen({ insight, isSaved, onToggleSave, on
         title="Article"
         onBack={onBack}
         rightAction={
-          <button
-            onClick={() => onToggleSave(insight.id)}
-            aria-label={isSaved ? 'Remove bookmark' : 'Save insight'}
-            style={{
-              width: 38,
-              height: 38,
-              borderRadius: 9999,
-              border: '1px solid var(--border-subtle)',
-              backgroundColor: isSaved ? '#FBB13C' : '#FFFFFF',
-              color: '#1C2237',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <Bookmark size={17} fill={isSaved ? '#1C2237' : 'none'} />
-          </button>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button
+              onClick={handleShare}
+              aria-label="Share insight"
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 9999,
+                border: '1px solid var(--border-subtle)',
+                backgroundColor: '#FFFFFF',
+                color: '#1C2237',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              {copied ? <Check size={16} color="#15803D" /> : <Share2 size={16} />}
+            </button>
+            <button
+              onClick={() => onToggleSave(insight.id)}
+              aria-label={isSaved ? 'Remove bookmark' : 'Save insight'}
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 9999,
+                border: '1px solid var(--border-subtle)',
+                backgroundColor: isSaved ? '#FBB13C' : '#FFFFFF',
+                color: '#1C2237',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              <Bookmark size={17} fill={isSaved ? '#1C2237' : 'none'} />
+            </button>
+          </div>
         }
       />
 

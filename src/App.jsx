@@ -17,6 +17,8 @@ import BookingDetailScreen from './screens/BookingDetailScreen';
 import HelpSupportScreen from './screens/HelpSupportScreen';
 import IndustriesScreen from './screens/IndustriesScreen';
 import SettingsScreen from './screens/SettingsScreen';
+import LeadershipBreakfastScreen from './screens/LeadershipBreakfastScreen';
+import { PrivacyScreen, ClientReviewsScreen } from './screens/PrivacyReviewsScreen';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -134,6 +136,12 @@ export default function App() {
           );
         case 'settings':
           return <SettingsScreen onBack={() => setSubView(null)} />;
+        case 'breakfast':
+          return <LeadershipBreakfastScreen onBack={() => setSubView(null)} />;
+        case 'privacy':
+          return <PrivacyScreen onBack={() => setSubView(null)} />;
+        case 'reviews':
+          return <ClientReviewsScreen onBack={() => setSubView(null)} />;
         case 'approach':
           return (
             <ApproachScreen
@@ -221,10 +229,13 @@ export default function App() {
             onOpenBookings={() => handleNavigate('bookings')}
             onOpenApproach={() => setSubView({ type: 'approach' })}
             onOpenIndustries={() => setSubView({ type: 'industries' })}
+            onOpenBreakfast={() => setSubView({ type: 'breakfast' })}
             onOpenHelp={(tab) => setSubView({ type: 'help', data: tab })}
             onOpenTeam={() => setSubView({ type: 'team' })}
             onOpenContact={() => openContact()}
             onOpenInsights={() => handleNavigate('insights')}
+            onOpenReviews={() => setSubView({ type: 'reviews' })}
+            onOpenPrivacy={() => setSubView({ type: 'privacy' })}
             onOpenSettings={() => setSubView({ type: 'settings' })}
             onSignOut={handleSignOut}
             onSignIn={() => setIsAuthenticated(false)}
