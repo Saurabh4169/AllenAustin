@@ -1,37 +1,19 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import BottomNav from './components/BottomNav';
-
-const SplashLoginScreen = lazy(() => import('./screens/SplashLoginScreen'));
-const HomeScreen = lazy(() => import('./screens/HomeScreen'));
-const ServicesScreen = lazy(() => import('./screens/ServicesScreen'));
-const ServiceDetailScreen = lazy(() => import('./screens/ServiceDetailScreen'));
-const ApproachScreen = lazy(() => import('./screens/ApproachScreen'));
-const InsightsScreen = lazy(() => import('./screens/InsightsScreen'));
-const InsightDetailScreen = lazy(() => import('./screens/InsightDetailScreen'));
-const TeamScreen = lazy(() => import('./screens/TeamScreen'));
-const PartnerProfileScreen = lazy(() => import('./screens/PartnerProfileScreen'));
-const AccountScreen = lazy(() => import('./screens/AccountScreen'));
-const ContactScreen = lazy(() => import('./screens/ContactScreen'));
-const BookConsultationScreen = lazy(() => import('./screens/BookConsultationScreen'));
-const MyBookingsScreen = lazy(() => import('./screens/MyBookingsScreen'));
-const BookingDetailScreen = lazy(() => import('./screens/BookingDetailScreen'));
-
-function ScreenLoader() {
-  return (
-    <div
-      style={{
-        flex: 1,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        color: '#5C6378',
-        fontSize: 13,
-      }}
-    >
-      Loading...
-    </div>
-  );
-}
+import HomeScreen from './screens/HomeScreen';
+import SplashLoginScreen from './screens/SplashLoginScreen';
+import ServicesScreen from './screens/ServicesScreen';
+import ServiceDetailScreen from './screens/ServiceDetailScreen';
+import ApproachScreen from './screens/ApproachScreen';
+import InsightsScreen from './screens/InsightsScreen';
+import InsightDetailScreen from './screens/InsightDetailScreen';
+import TeamScreen from './screens/TeamScreen';
+import PartnerProfileScreen from './screens/PartnerProfileScreen';
+import AccountScreen from './screens/AccountScreen';
+import ContactScreen from './screens/ContactScreen';
+import BookConsultationScreen from './screens/BookConsultationScreen';
+import MyBookingsScreen from './screens/MyBookingsScreen';
+import BookingDetailScreen from './screens/BookingDetailScreen';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -231,7 +213,7 @@ export default function App() {
 
   return (
     <main className="app-shell">
-      <Suspense fallback={<ScreenLoader />}>{renderScreen()}</Suspense>
+      {renderScreen()}
       {isAuthenticated && <BottomNav activeTab={activeTab} onNavigate={handleNavigate} />}
     </main>
   );
