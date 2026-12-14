@@ -114,7 +114,7 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
           style={{ height: 22, width: 'auto', objectFit: 'contain', marginBottom: 18 }}
         />
         <h1 className="font-serif" style={{ fontSize: 25, fontWeight: 700, lineHeight: 1.2, marginBottom: 5 }}>
-          Executive Search &amp; Advisory
+          Executive Search &amp; <span style={{ color: '#FBB13C' }}>Advisory</span>
         </h1>
         <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.82)' }}>
           Boards and CEOs trust us, 30 years.
@@ -232,7 +232,7 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
                 backgroundColor: '#FFFFFF',
               }}
             >
-              {method === 'email' ? <Mail size={17} color="#1C2237" /> : <Phone size={17} color="#1C2237" />}
+              {method === 'email' ? <Mail size={17} color="#FBB13C" /> : <Phone size={17} color="#FBB13C" />}
               <input
                 type={method === 'email' ? 'email' : 'tel'}
                 value={method === 'email' ? email : phone}
@@ -260,7 +260,7 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
                 backgroundColor: '#FFFFFF',
               }}
             >
-              <Lock size={17} color="#1C2237" />
+              <Lock size={17} color="#FBB13C" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
@@ -294,7 +294,7 @@ export default function SplashLoginScreen({ onLogin, onGuest }) {
 
             <button
               type="submit"
-              className="btn-primary"
+              className="btn-gold"
               style={{ width: '100%', marginTop: 6, borderRadius: 14 }}
             >
               Continue
