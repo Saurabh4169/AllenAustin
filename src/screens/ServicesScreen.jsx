@@ -91,9 +91,11 @@ export default function ServicesScreen({ onSelectService, onOpenApproach }) {
 
       {/* Category Pills */}
       <div
+        className="no-scrollbar"
         style={{
           display: 'flex',
-          flexWrap: 'wrap',
+          flexWrap: 'nowrap',
+          overflowX: 'auto',
           gap: 8,
           padding: '0 20px 16px',
         }}
@@ -142,7 +144,7 @@ export default function ServicesScreen({ onSelectService, onOpenApproach }) {
                 style={{
                   position: 'relative',
                   height: 104,
-                  borderRadius: 14,
+                  borderRadius: 6,
                   overflow: 'hidden',
                   marginBottom: 10,
                 }}

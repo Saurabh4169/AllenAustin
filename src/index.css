@@ -21,7 +21,7 @@
   --text-body: 14px;
   --text-secondary: 12px;
   --text-nav: 10px;
-  --radius-card: 20px;
+  --radius-card: 10px;
   --radius-pill: 9999px;
 }
 
@@ -89,9 +89,16 @@ body {
   scroll-behavior: smooth;
 }
 
-.screen-scroll::-webkit-scrollbar {
+.screen-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   width: 0;
   height: 0;
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .font-serif {

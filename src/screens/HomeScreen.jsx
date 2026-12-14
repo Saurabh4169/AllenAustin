@@ -121,16 +121,29 @@ export default function HomeScreen({
         </div>
       </div>
 
-      {/* 4. Overlapping rounded search bar that sticks below top bar on scroll */}
+      {/* Curvy white sheet overlapping the bottom of the hero */}
       <div
         style={{
-          padding: '10px 20px',
-          marginTop: -36,
-          position: 'sticky',
-          top: 56,
-          zIndex: 30,
+          backgroundColor: '#FFFFFF',
+          borderTopLeftRadius: 36,
+          borderTopRightRadius: 36,
+          marginTop: -32,
+          paddingTop: 18,
+          position: 'relative',
+          zIndex: 10,
+          boxShadow: '0 -8px 24px rgba(28, 34, 55, 0.14)',
+          transition: 'border-radius 0.25s ease',
         }}
       >
+        {/* 4. Rounded search bar that sticks below top bar on scroll */}
+        <div
+          style={{
+            padding: '6px 20px 10px',
+            position: 'sticky',
+            top: 56,
+            zIndex: 30,
+          }}
+        >
         <form
           onSubmit={handleSearch}
           style={{
@@ -180,13 +193,12 @@ export default function HomeScreen({
         </form>
       </div>
 
-      {/* 5. Underline tabs: Services, Insights, Team */}
+        {/* 5. Underline tabs: Services, Insights, Team */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-around',
-          marginTop: 20,
           padding: '0 20px',
           borderBottom: '1px solid rgba(28, 34, 55, 0.08)',
         }}
@@ -256,7 +268,7 @@ export default function HomeScreen({
                 className="card"
                 style={{ overflow: 'hidden', cursor: 'pointer', padding: 10 }}
               >
-                <div style={{ position: 'relative', height: 105, borderRadius: 14, overflow: 'hidden', marginBottom: 10 }}>
+                <div style={{ position: 'relative', height: 105, borderRadius: 6, overflow: 'hidden', marginBottom: 10 }}>
                   <LazyImage
                     src={service.image}
                     alt={service.title}
@@ -312,7 +324,7 @@ export default function HomeScreen({
                 className="card"
                 style={{ overflow: 'hidden', cursor: 'pointer', padding: 10 }}
               >
-                <div style={{ position: 'relative', height: 105, borderRadius: 14, overflow: 'hidden', marginBottom: 10 }}>
+                <div style={{ position: 'relative', height: 105, borderRadius: 6, overflow: 'hidden', marginBottom: 10 }}>
                   <LazyImage src={item.image} alt={item.title} style={{ width: '100%', height: '100%' }} />
                   <span
                     style={{
@@ -375,7 +387,7 @@ export default function HomeScreen({
                 className="card"
                 style={{ overflow: 'hidden', cursor: 'pointer', padding: 10 }}
               >
-                <div style={{ position: 'relative', height: 105, borderRadius: 14, overflow: 'hidden', marginBottom: 10 }}>
+                <div style={{ position: 'relative', height: 105, borderRadius: 6, overflow: 'hidden', marginBottom: 10 }}>
                   <LazyImage src={partner.image} alt={partner.name} style={{ width: '100%', height: '100%' }} />
                   <span
                     style={{
@@ -519,6 +531,7 @@ export default function HomeScreen({
             <ArrowRight size={16} strokeWidth={2.2} />
           </span>
         </button>
+      </div>
       </div>
     </div>
   );

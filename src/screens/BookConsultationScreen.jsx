@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, CheckCircle2, Clock } from 'lucide-react';
+import { Calendar, CheckCircle2, ChevronLeft, ChevronRight, Clock, X } from 'lucide-react';
 import { SERVICES } from '../data/allenAustinData';
 import { BOOKING_CONFIG } from '../config/bookingConfig';
 import { createBooking } from '../services/bookingService';
@@ -17,7 +17,22 @@ export default function BookConsultationScreen({
 
   const [step, setStep] = useState(1);
   const [service, setService] = useState(initialService || SERVICES[0].title);
-  const [date, setDate] = useState('');
+  const today = new Date();
+  const upcomingDays = Array.from({ length: 30 }).map((_, idx) => {
+    const d = new Date(today);
+    d.setDate(today.getDate() + idx);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return {
+      iso,
+      weekday: idx === 0 ? 'Today' : d.toLocaleString('en-US', { weekday: 'short' }),
+      day: d.getDate(),
+      month: d.toLocaleString('en-US', { month: 'short' }),
+    };
+  });
+  const [date, setDate] = useState(upcomingDays[0].iso);
+  const [showDateModal, setShowDateModal] = useState(false);
+  const [modalYear, setModalYear] = useState(today.getFullYear());
+  const [modalMonth, setModalMonth] = useState(today.getMonth());
   const [time, setTime] = useState(BOOKING_CONFIG.TIME_SLOTS[0]);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -229,18 +244,78 @@ export default function BookConsultationScreen({
               </select>
             </div>
 
+            {/* Modern Horizontal Swipeable Date Strip */}
             <div>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#1C2237', marginBottom: 6 }}>
-                Date *
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="date"
-                  value={date}
-                  min={new Date().toISOString().split('T')[0]}
-                  onChange={(e) => setDate(e.target.value)}
-                  style={inputStyle}
-                />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                <label style={{ fontSize: 12, fontWeight: 600, color: '#1C2237' }}>
+                  Select Date
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowDateModal(true)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    border: '1px solid var(--border-subtle)',
+                    backgroundColor: '#FFFFFF',
+                    borderRadius: 9999,
+                    padding: '4px 10px',
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    color: '#1C2237',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Calendar size={12} color="#FBB13C" />
+                  <span>More dates</span>
+                </button>
+              </div>
+
+              <div
+                className="no-scrollbar"
+                style={{
+                  display: 'flex',
+                  gap: 8,
+                  overflowX: 'auto',
+                  paddingBottom: 4,
+                }}
+              >
+                {upcomingDays.map((d) => {
+                  const active = date === d.iso;
+                  return (
+                    <button
+                      key={d.iso}
+                      type="button"
+                      onClick={() => setDate(d.iso)}
+                      style={{
+                        minWidth: 62,
+                        padding: '12px 8px',
+                        borderRadius: 16,
+                        border: active ? 'none' : '1px solid var(--border-subtle)',
+                        backgroundColor: active ? '#1C2237' : '#FFFFFF',
+                        color: active ? '#FFFFFF' : '#1C2237',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 3,
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                        boxShadow: active ? '0 6px 16px rgba(28,34,55,0.18)' : 'none',
+                      }}
+                    >
+                      <span style={{ fontSize: 10.5, fontWeight: 600, opacity: active ? 0.85 : 0.6 }}>
+                        {d.weekday}
+                      </span>
+                      <span style={{ fontSize: 18, fontWeight: 700, color: active ? '#FBB13C' : '#1C2237' }}>
+                        {d.day}
+                      </span>
+                      <span style={{ fontSize: 10.5, fontWeight: 500, opacity: active ? 0.85 : 0.6 }}>
+                        {d.month}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -254,7 +329,7 @@ export default function BookConsultationScreen({
                   {BOOKING_CONFIG.TIME_ZONE}
                 </span>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
                 {BOOKING_CONFIG.TIME_SLOTS.map((slot) => {
                   const active = time === slot;
                   return (
@@ -263,12 +338,12 @@ export default function BookConsultationScreen({
                       type="button"
                       onClick={() => setTime(slot)}
                       style={{
-                        padding: '11px 12px',
+                        padding: '10px 6px',
                         borderRadius: 12,
                         border: active ? 'none' : '1px solid var(--border-subtle)',
                         backgroundColor: active ? '#1C2237' : '#FFFFFF',
                         color: active ? '#FFFFFF' : '#1C2237',
-                        fontSize: 13.5,
+                        fontSize: 12.5,
                         fontWeight: 600,
                         cursor: 'pointer',
                       }}
@@ -280,7 +355,24 @@ export default function BookConsultationScreen({
               </div>
             </div>
 
-            <button onClick={handleStep1Next} className="btn-primary" style={{ width: '100%', marginTop: 8 }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                backgroundColor: 'rgba(251, 177, 60, 0.14)',
+                borderRadius: 12,
+                padding: '10px 14px',
+                fontSize: 12.5,
+                color: '#1C2237',
+                fontWeight: 600,
+              }}
+            >
+              <span>Selected</span>
+              <span>{date} · {time}</span>
+            </div>
+
+            <button onClick={handleStep1Next} className="btn-primary" style={{ width: '100%' }}>
               Continue
             </button>
           </div>
@@ -369,6 +461,150 @@ export default function BookConsultationScreen({
           </div>
         )}
       </div>
+      {/* In-app Calendar Modal (stays inside app shell) */}
+      {showDateModal && (
+        <div
+          onClick={() => setShowDateModal(false)}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: 'rgba(16, 20, 32, 0.55)',
+            backdropFilter: 'blur(4px)',
+            zIndex: 60,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="card fade-in"
+            style={{ width: '100%', padding: 16, borderRadius: 18 }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+              <button
+                type="button"
+                disabled={modalYear === today.getFullYear() && modalMonth === today.getMonth()}
+                onClick={() => {
+                  if (modalMonth === 0) {
+                    setModalYear(modalYear - 1);
+                    setModalMonth(11);
+                  } else {
+                    setModalMonth(modalMonth - 1);
+                  }
+                }}
+                style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: 9999,
+                  border: '1px solid var(--border-subtle)',
+                  backgroundColor: '#FFFFFF',
+                  color: '#1C2237',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <span style={{ fontSize: 14, fontWeight: 700, color: '#1C2237' }}>
+                {new Date(modalYear, modalMonth, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' })}
+              </span>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (modalMonth === 11) {
+                      setModalYear(modalYear + 1);
+                      setModalMonth(0);
+                    } else {
+                      setModalMonth(modalMonth + 1);
+                    }
+                  }}
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: 9999,
+                    border: '1px solid var(--border-subtle)',
+                    backgroundColor: '#FFFFFF',
+                    color: '#1C2237',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <ChevronRight size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowDateModal(false)}
+                  aria-label="Close calendar"
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: 9999,
+                    border: 'none',
+                    backgroundColor: '#F4F4F6',
+                    color: '#1C2237',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <X size={15} />
+                </button>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, textAlign: 'center', marginBottom: 6 }}>
+              {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => (
+                <span key={d} style={{ fontSize: 11, fontWeight: 600, color: '#8A90A2' }}>{d}</span>
+              ))}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, textAlign: 'center' }}>
+              {Array.from({ length: (new Date(modalYear, modalMonth, 1).getDay() + 6) % 7 }).map((_, i) => (
+                <span key={`e-${i}`} />
+              ))}
+              {Array.from({ length: new Date(modalYear, modalMonth + 1, 0).getDate() }).map((_, idx) => {
+                const dayNum = idx + 1;
+                const iso = `${modalYear}-${String(modalMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                const isPast = modalYear === today.getFullYear() && modalMonth === today.getMonth() && dayNum < today.getDate();
+                const isSelected = iso === date;
+                return (
+                  <button
+                    key={dayNum}
+                    type="button"
+                    disabled={isPast}
+                    onClick={() => {
+                      setDate(iso);
+                      setShowDateModal(false);
+                    }}
+                    style={{
+                      width: 34,
+                      height: 34,
+                      margin: '0 auto',
+                      borderRadius: 9999,
+                      border: 'none',
+                      backgroundColor: isSelected ? '#1C2237' : 'transparent',
+                      color: isSelected ? '#FBB13C' : isPast ? '#C8CCD6' : '#1C2237',
+                      fontSize: 13,
+                      fontWeight: isSelected ? 700 : 500,
+                      cursor: isPast ? 'default' : 'pointer',
+                    }}
+                  >
+                    {dayNum}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
