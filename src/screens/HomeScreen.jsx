@@ -66,8 +66,17 @@ export default function HomeScreen({
         </div>
       </div>
 
-      {/* 1. City video hero with dark navy overlay */}
-      <div style={{ position: 'relative', height: 290, overflow: 'hidden', backgroundColor: '#1C2237' }}>
+      {/* 1. Fixed/Sticky City video hero */}
+      <div
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 1,
+          height: 290,
+          overflow: 'hidden',
+          backgroundColor: '#1C2237',
+        }}
+      >
         <video
           src={heroVideo}
           poster={IMAGES.houstonHero}
