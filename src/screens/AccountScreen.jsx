@@ -35,9 +35,15 @@ export default function AccountScreen({
 }) {
   const isGuest = !userEmail;
   const [displayName, setDisplayName] = useState(isGuest ? 'Guest User' : 'Executive Member');
+  const [displayEmail, setDisplayEmail] = useState(userEmail || 'test@gmail.com');
+  const [displayPhone, setDisplayPhone] = useState('+1 (713) 555-0148');
+  const [displayCompany, setDisplayCompany] = useState('Board / CEO');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [editingProfile, setEditingProfile] = useState(false);
   const [draftName, setDraftName] = useState(displayName);
+  const [draftEmail, setDraftEmail] = useState(displayEmail);
+  const [draftPhone, setDraftPhone] = useState(displayPhone);
+  const [draftCompany, setDraftCompany] = useState(displayCompany);
 
   const handlePhotoChange = (e) => {
     const file = e.target.files?.[0];
@@ -50,6 +56,9 @@ export default function AccountScreen({
   const handleSaveProfile = (e) => {
     e.preventDefault();
     if (draftName.trim()) setDisplayName(draftName.trim());
+    if (draftEmail.trim()) setDisplayEmail(draftEmail.trim());
+    if (draftPhone.trim()) setDisplayPhone(draftPhone.trim());
+    if (draftCompany.trim()) setDisplayCompany(draftCompany.trim());
     setEditingProfile(false);
   };
 
@@ -105,13 +114,16 @@ export default function AccountScreen({
                 whiteSpace: 'nowrap',
               }}
             >
-              {isGuest ? 'Browsing Allen Austin' : userEmail}
+              {isGuest ? 'Browsing Allen Austin' : displayEmail}
             </p>
           </div>
           <button
             type="button"
             onClick={() => {
               setDraftName(displayName);
+              setDraftEmail(displayEmail);
+              setDraftPhone(displayPhone);
+              setDraftCompany(displayCompany);
               setEditingProfile(true);
             }}
             aria-label="Edit profile"
@@ -165,7 +177,49 @@ export default function AccountScreen({
               type="text"
               value={draftName}
               onChange={(e) => setDraftName(e.target.value)}
-              placeholder="Display name"
+              placeholder="Full name"
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: 10,
+                border: '1px solid var(--border-subtle)',
+                fontSize: 13.5,
+                outline: 'none',
+              }}
+            />
+            <input
+              type="email"
+              value={draftEmail}
+              onChange={(e) => setDraftEmail(e.target.value)}
+              placeholder="Email address"
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: 10,
+                border: '1px solid var(--border-subtle)',
+                fontSize: 13.5,
+                outline: 'none',
+              }}
+            />
+            <input
+              type="tel"
+              value={draftPhone}
+              onChange={(e) => setDraftPhone(e.target.value)}
+              placeholder="Phone number"
+              style={{
+                width: '100%',
+                padding: '10px 12px',
+                borderRadius: 10,
+                border: '1px solid var(--border-subtle)',
+                fontSize: 13.5,
+                outline: 'none',
+              }}
+            />
+            <input
+              type="text"
+              value={draftCompany}
+              onChange={(e) => setDraftCompany(e.target.value)}
+              placeholder="Company / Role"
               style={{
                 width: '100%',
                 padding: '10px 12px',

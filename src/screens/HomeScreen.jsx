@@ -387,7 +387,7 @@ export default function HomeScreen({
 
         {activeTab === 'Team' && (
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-            {TEAM.map((partner) => (
+            {TEAM.slice(0, 2).map((partner) => (
               <div
                 key={partner.id}
                 onClick={() => onSelectPartner(partner)}
